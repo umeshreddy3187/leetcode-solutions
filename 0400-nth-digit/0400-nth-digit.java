@@ -1,22 +1,17 @@
 class Solution {
     public int findNthDigit(int n){
-
-        long digitlength = 1;
-        int start = 1;
-        int end = 9;
-
-        while(n > digitlength*end){
-            n -= digitlength*end;
-            digitlength++;
-            start*=10;
-            end*=10;
+        long diff=1;
+        int s=1;
+        int e=9;
+        while(n>(diff*e)){
+            n-=(diff*e);
+            diff++;
+            e*=10;
+            s*=10;
         }
-
-        start += (n-1)/digitlength;
-        String number = String.valueOf(start); 
-
-        int index = (int) ((n - 1) % digitlength);  
-        return number.charAt(index) - '0';
-    
+        s+=(n-1)/diff;
+        int i=(int)((n-1)%diff);
+        String x=String.valueOf(s);
+        return x.charAt(i)-'0';
     }
 }
