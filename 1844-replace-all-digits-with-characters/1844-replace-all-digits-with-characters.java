@@ -1,8 +1,5 @@
 class Solution {
     char shift(char c,int x){
-        // int y=c-'a';
-        // y+=x;
-        // return (char)(y+'a');
         return (char)(x+c);
     }
     public String replaceDigits(String s) {
