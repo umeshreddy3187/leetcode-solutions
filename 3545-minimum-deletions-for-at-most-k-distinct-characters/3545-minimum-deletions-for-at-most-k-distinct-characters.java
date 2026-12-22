@@ -20,11 +20,6 @@ class Solution {
             ans+=c[i];
         }
         return ans;
-        // HashMap<Character,Integer> co=new HashMap<>();
-        // for(int i=0;i<s.length();i++){
-        //     int ch=s.charAt(i);
-        //     co.put(ch,getOrDefault(ch,0)+1);
-        // }
 
     }
 }
