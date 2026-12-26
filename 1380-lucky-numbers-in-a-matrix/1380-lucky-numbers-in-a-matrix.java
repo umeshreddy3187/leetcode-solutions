@@ -1,31 +1,30 @@
 class Solution {
     public List<Integer> luckyNumbers(int[][] matrix) {
-        int m = matrix.length;
-        int n = matrix[0].length;
+        List<Integer> result = new ArrayList<>();
 
-        // 1. Find the maximum among all row minimums
-        int maxOfRowMins = Integer.MIN_VALUE;
-        for (int i = 0; i < m; i++) {
-            int rowMin = Integer.MAX_VALUE;
-            for (int j = 0; j < n; j++) {
-                rowMin = Math.min(rowMin, matrix[i][j]);
+        for (int i = 0; i < matrix.length; i++) {
+            int min = Integer.MAX_VALUE;
+            int col = -1;
+
+            for (int j = 0; j < matrix[i].length; j++) {
+                if (matrix[i][j] < min) {
+                    min = matrix[i][j];
+                    col = j;
+                }
             }
-            maxOfRowMins = Math.max(maxOfRowMins, rowMin);
-        }
 
-        // 2. Find the minimum among all column maximums
-        int minOfColMaxs = Integer.MAX_VALUE;
-        for (int j = 0; j < n; j++) {
-            int colMax = Integer.MIN_VALUE;
-            for (int i = 0; i < m; i++) {
-                colMax = Math.max(colMax, matrix[i][j]);
+            boolean largest = true;
+
+            for (int k = 0; k < matrix.length; k++) {
+                if (matrix[k][col] > min) {
+                    largest = false;
+                    break;
+                }
             }
-            minOfColMaxs = Math.min(minOfColMaxs, colMax);
+
+            if (largest) result.add(min);
         }
 
-        if (maxOfRowMins == minOfColMaxs) {
-            return List.of(maxOfRowMins);
-        }
-        return new ArrayList<>();
+        return result;
     }
 }
