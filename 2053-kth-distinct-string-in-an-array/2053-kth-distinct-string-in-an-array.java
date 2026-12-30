@@ -4,14 +4,14 @@ class Solution {
         for(String i:arr){
             s.put(i,s.getOrDefault(i,0)+1);
         }
-        List<String> l=new ArrayList<>();
-        for(String key:s.keySet()){
-            if(s.get(key)==1){
-                l.add(key);
+        int c=0;
+        for(String a:arr){
+            if(s.get(a)==1){
+                c++;
             }
-        }
-        if(k<=l.size()){
-            return l.get(k-1);
+            if(c==k){
+                return a;
+            }
         }
         return "";
     }
