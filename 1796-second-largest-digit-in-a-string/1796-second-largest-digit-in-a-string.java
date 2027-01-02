@@ -1,17 +1,21 @@
 class Solution {
     public int secondHighest(String s) {
         int n=s.length();
-        TreeSet<Integer> l=new TreeSet<>();
+        int high1=-1;
+        int high2=-1;
         for(int i=0;i<n;i++){
-            char c=s.charAt(i);
-            if(Character.isDigit(c)){
-                l.add(c-'0');
+            char ch=s.charAt(i);
+            if(Character.isDigit(ch)){
+                int dig=ch-'0';
+                if(dig>high1){
+                    high2=high1;
+                    high1=dig;
+                }
+                else if(dig>high2 && dig<high1){
+                    high2=dig;
+                }
             }
         }
-        if(l.size()<2){
-            return -1;
-        }
-        l.pollLast();
-        return l.pollLast();
+        return high2;
     }
 }
